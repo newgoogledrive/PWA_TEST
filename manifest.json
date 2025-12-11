@@ -1,0 +1,22 @@
+{
+  "name": "Shortcut Installer",
+  "short_name": "Shortcuts",
+  "description": "Install community shortcuts and sideload helpers (Save MobileGestalt, MyHub).",
+  "start_url": "/?utm_source=homescreen",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0a84ff",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
