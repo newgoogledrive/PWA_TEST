@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shortcut Installer</title>
+
+  <!-- PWA / iOS meta -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0a84ff" />
+  <meta name="description" content="Install iCloud Shortcuts and sideload helpers (Save MobileGestalt, MyHub)." />
+
+  <!-- iOS web app -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Shortcut Installer" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+  <style>
+    :root { --accent: #0a84ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    body { margin:0; padding:20px; background:#fff; color:#111; line-height:1.4; }
+    .wrap { max-width:760px; margin:0 auto; }
+    header { display:flex; align-items:center; gap:12px; }
+    h1 { margin:0; font-size:1.5rem; }
+    .card { background:#f7f7fb; border-radius:12px; padding:14px; margin-top:14px; }
+    a.btn { display:inline-block; margin:8px 0; padding:12px 16px; background:var(--accent); color:white; border-radius:10px; text-decoration:none; font-weight:600; }
+    a.link { color:var(--accent); text-decoration:underline; }
+    footer { margin-top:20px; font-size:0.85rem; color:#666; opacity:0.9; }
+    .hint { font-size:0.9rem; color:#444; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="/icons/icon-192.png" width="56" height="56" alt="Icon" style="border-radius:12px;">
+      <div>
+        <h1>Shortcut Installer</h1>
+        <div style="opacity:0.8">Install community shortcuts & sideload helpers</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <p>Tap a shortcut below to open iCloud and add it to Shortcuts.</p>
+
+      <a class="btn" href="https://www.icloud.com/shortcuts/750528d795ab4e16b8c400ebaf9df4a0" target="_blank" rel="noopener">Install Shortcut 1</a><br>
+      <a class="btn" href="https://www.icloud.com/shortcuts/cacca06c1d0e499e8d04cbcd17a12741" target="_blank" rel="noopener">Install Shortcut 2</a>
+
+      <p class="hint">Tip: For an easier setup of Shortcut 2, consider installing the <strong>a-shell mini</strong> app from the App Store.</p>
+    </div>
+
+    <div class="card">
+      <h3>Optional sideload & tools</h3>
+      <p>Links to helper tools used by the community. Replace the URLs below with the authoritative download locations you host or recommend.</p>
+
+      <a class="btn" href="https://www.icloud.com/shortcuts/cacca06c1d0e499e8d04cbcd17a12741" target="_blank" rel="noopener">Save MobileGestalt (download)</a><br>
+      <a class="btn" href="https://www.icloud.com/shortcuts/750528d795ab4e16b8c400ebaf9df4a0" target="_blank" rel="noopener">MyHub (download)</a>
+
+      <p class="hint">Be careful: only install software from sources you trust. I don't provide instructions for bypassing device security or piracy.</p>
+    </div>
+
+    <div class="card">
+      <h3>Install this as an app</h3>
+      <p>On iPhone/iPad: open Safari → tap the Share button → <strong>Add to Home Screen</strong>. On other platforms, follow the browser's install prompt.</p>
+      <div id="a2hs" style="display:none; margin-top:8px;">
+        <button id="installBtn" class="btn">Add to Home Screen</button>
+      </div>
+    </div>
+
+    <footer>
+      Hosted securely (HTTPS required). Manifest and service worker cache the app for fast loading and offline viewing.
+    </footer>
+  </div>
+
+  <script>
+    // register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(console.error);
+    }
+
+    // basic prompt handling (for browsers that support it)
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('a2hs').style.display = 'block';
+      document.getElementById('installBtn').addEventListener('click', async () => {
+        document.getElementById('a2hs').style.display = 'none';
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      });
+    });
+
+    // iOS hint: show small message if on iOS Safari (no programmatic prompt)
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent.toLowerCase());
+    const isSafari = /safari/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+    if (isIos && isSafari) {
+      const el = document.createElement('div');
+      el.style.marginTop = '12px';
+      el.style.background = '#fff8';
+      el.style.padding = '10px';
+      el.style.borderRadius = '8px';
+      el.style.fontSize = '0.9rem';
+      el.innerHTML = 'iOS tip: tap <strong>Share → Add to Home Screen</strong> to install this app.';
+      document.querySelector('.wrap').appendChild(el);
+    }
+  </script>
+</body>
+</html>
